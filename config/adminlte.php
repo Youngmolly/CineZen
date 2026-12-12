@@ -822,7 +822,7 @@ return [
         ['header' => 'AKUN'],
         [
             'text' => 'Profil',
-            'url' => 'admin/profile',
+            'url' => 'profile',
             'icon' => 'bi bi-person',
         ],
     ],

@@ -12,7 +12,13 @@ class ProfileController extends Controller
     public function edit()
     {
         $user = Auth::user();
-        return view('user.profile', compact('user'));
+
+        // Jika yang login admin, tampilkan view admin. Jika user, tampilkan view user.
+        if ($user->role == 'admin') {
+            return view('admin.profile', compact('user'));
+        } else {
+            return view('user.profile', compact('user'));
+        }
     }
 
     public function update(Request $request)
