@@ -22,7 +22,7 @@
 */
 
 return [
-
+    
     /*
     |--------------------------------------------------------------------------
     | Title
@@ -168,10 +168,10 @@ return [
     */
 
     'usermenu_enabled' => false,
-    'usermenu_header' => false,
+    'usermenu_header' => true,
     'usermenu_header_class' => 'bg-primary',
-    'usermenu_image' => false,
-    'usermenu_desc' => false,
+    'usermenu_image' => true,
+    'usermenu_desc' => true,
     'usermenu_profile_url' => false,
 
     /*

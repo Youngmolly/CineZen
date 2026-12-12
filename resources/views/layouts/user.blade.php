@@ -36,7 +36,7 @@
             flex-direction: column;
         }
         .container.pb-5 {
-            flex: 1; /* Ini yang mendorong footer ke bawah */
+            flex: 1;
         }
     </style>
 </head>
@@ -51,26 +51,33 @@
             <!-- Menu Kanan -->
             <div class="d-flex align-items-center gap-3">
                 @auth
-                    <a href="{{ route('history.index') }}" class="nav-link-cinezen d-none d-md-block">
-                        <i class="bi bi-clock-history"></i> Riwayat
-                    </a>
-                    <a href="{{ route('cart.index') }}" class="nav-link-cinezen">
-                        <i class="bi bi-cart3"></i> Keranjang
-                    </a>
+                                        <a href="{{ route('history.index') }}" class="nav-link-cinezen d-none d-md-block">
+                                            <i class="bi bi-clock-history"></i> Riwayat
+                                        </a>
+                                        <a href="{{ route('cart.index') }}" class="nav-link-cinezen">
+                                            <i class="bi bi-cart3"></i> Keranjang
+                                        </a>
 
-                    <!-- Tombol Profil Kuning -->
-                    <a href="{{ route('profile.edit') }}" class="btn btn-sm btn-warning fw-bold text-dark">
-                        <i class="bi bi-person-circle"></i> {{ Auth::user()->username }}
-                    </a>
+                                        <!-- Tombol Profil Kuning + Foto -->
+                                        <a href="{{ route('profile.edit') }}" class="btn btn-sm btn-warning fw-bold text-dark d-flex align-items-center gap-2">
+                                            @if(Auth::user()->avatar)
+                                                <img src="{{ asset('storage/' . Auth::user()->avatar) }}" alt="Profile" style="width: 24px; height: 24px; border-radius: 50%; object-fit: cover;">
+                                            @else
+                                                <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 24px; height: 24px; font-size: 12px;">
+                                                    {{ strtoupper(substr(Auth::user()->username, 0, 1)) }}
+                                                </div>
+                                            @endif
+                                            {{ Auth::user()->username }}
+                                        </a>
 
-                    <!-- Tombol Logout Merah -->
-                    <form action="{{ route('logout') }}" method="POST" class="d-inline m-0">
-                        @csrf
-                        <button class="btn btn-sm btn-danger">Logout</button>
-                    </form>
-                    <button onclick="toggleDarkMode()" class="btn btn-sm btn-outline-light">
-                        <i class="bi bi-moon-stars"></i>
-                    </button>
+                                        <!-- Tombol Logout Merah -->
+                                        <form action="{{ route('logout') }}" method="POST" class="d-inline m-0">
+                                            @csrf
+                                            <button class="btn btn-sm btn-danger">Logout</button>
+                                        </form>
+                                        <button onclick="toggleDarkMode()" class="btn btn-sm btn-outline-light">
+                                            <i class="bi bi-moon-stars"></i>
+                                        </button>
                 @else
                     <a href="{{ route('login') }}" class="btn btn-sm btn-success">Login</a>
                     <a href="{{ route('register') }}" class="btn btn-sm btn-warning">Daftar</a>

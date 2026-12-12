@@ -29,11 +29,6 @@
                             <input type="text" name="phone" class="form-control" value="{{ $user->phone }}">
                         </div>
 
-                        <div class="mb-3">
-                            <label>Foto Profil Baru (Opsional)</label>
-                            <input type="file" name="avatar" class="form-control">
-                        </div>
-
                         <hr>
                         <p class="text-muted small">Kosongkan password jika tidak ingin menggantinya.</p>
 
