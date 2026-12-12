@@ -99,7 +99,7 @@
 
     <footer class="text-center">
         <div class="container">
-            <small>&copy; {{ date('Y') }} CineZen. Sewa film favoritmu, kapan saja.</small>
+            <small>&copy; {{ date('Y') }} CineZen. Beli film favoritmu.</small>
         </div>
     </footer>
 
